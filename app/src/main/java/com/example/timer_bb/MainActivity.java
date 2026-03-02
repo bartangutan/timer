@@ -36,7 +36,8 @@ public class MainActivity extends AppCompatActivity {
                     public void run() {
                         if(czyLiczy){
                             ileSekund++;
-                            textViewCzas.setText(""+ileSekund);
+                            //textViewCzas.setText(""+ileSekund);
+                            wyswietlCzas(ileSekund);
                         }
                         handler.postDelayed(this, 1000);
                     }
@@ -64,9 +65,17 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(View view) {
                         czyLiczy = false;
+                        ileSekund=0;
                         textViewCzas.setText("00:00:00");
                     }
                 }
         );
+    }
+
+    private void wyswietlCzas(int ile){
+        int sekund = ile%60;
+        int minuty = (ile/60)%60;
+        int godziny = ile/3600;
+        textViewCzas.setText(String.format("%02d:%02d:%02d", godziny, minuty, sekund));
     }
 }
